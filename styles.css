@@ -1,0 +1,20 @@
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --accent:#2b8aee; --muted:#6b7280;
+}
+*{box-sizing:border-box;font-family:Segoe UI, system-ui, -apple-system, 'Helvetica Neue', Arial}
+body{margin:0;background:var(--bg);color:#111}
+.container{max-width:900px;margin:28px auto;padding:16px}
+h1{text-align:center;margin:8px 0}
+.card{background:var(--card);padding:16px;border-radius:8px;box-shadow:0 2px 8px rgba(16,24,40,0.05);margin:12px 0}
+.card h2{margin-top:0}
+label{display:block;margin:8px 0;color:var(--muted)}
+input[type=number],select{width:100%;padding:8px;border:1px solid #e6e9ef;border-radius:6px;margin-top:6px}
+button#calculate{display:inline-block;margin-top:12px;padding:10px 16px;background:var(--accent);color:#fff;border:none;border-radius:6px;cursor:pointer}
+.results .total{font-weight:700;margin-top:12px;font-size:1.1rem}
+.results #results-output{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.note{text-align:center;color:var(--muted);font-size:0.9rem;margin-top:8px}
+@media(min-width:720px){
+  label{width:48%;display:inline-block;vertical-align:top;margin-right:4%}
+  label:nth-child(2n){margin-right:0}
+  .results #results-output{grid-template-columns:1fr 1fr}
+}

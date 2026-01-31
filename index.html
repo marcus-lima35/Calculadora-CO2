@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Calculadora de Emissões de CO₂</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Calculadora de Emissões de CO₂</h1>
+
+    <section class="card">
+      <h2>Entradas</h2>
+      <div class="capitals">
+        <h3>Viagem entre capitais brasileiras</h3>
+        <label>Origem
+          <select id="origin-capital"></select>
+        </label>
+        <label>Destino
+          <select id="dest-capital"></select>
+        </label>
+        <label>Meio de transporte
+          <select id="transport-mode">
+            <option value="car">🚗 Carro</option>
+            <option value="bus">🚌 Ônibus</option>
+            <option value="plane">✈️ Avião</option>
+            <option value="train">🚆 Trem</option>
+          </select>
+        </label>
+      </div>
+
+      
+      <label>Quilômetros de carro (semana)
+        <input id="car-km-week" type="number" min="0" step="1" value="100">
+      </label>
+
+      <label>Eficiência do carro (km/l)
+        <input id="car-eff" type="number" min="1" step="0.1" value="12">
+      </label>
+
+      <label>Tipo de combustível
+        <select id="car-fuel">
+          <option value="gasoline">Gasolina</option>
+          <option value="diesel">Diesel</option>
+        </select>
+      </label>
+
+      <label>Voos (km por ano)
+        <input id="flights-km-year" type="number" min="0" step="1" value="2000">
+      </label>
+
+      <label>Eletricidade (kWh por mês)
+        <input id="elec-kwh-month" type="number" min="0" step="1" value="200">
+      </label>
+
+      <label>Gás natural (m³ por mês)
+        <input id="gas-m3-month" type="number" min="0" step="0.1" value="10">
+      </label>
+
+      <label>Resíduos (kg por semana)
+        <input id="waste-kg-week" type="number" min="0" step="0.1" value="5">
+      </label>
+
+      <h3>Fatores de emissão (padrões)</h3>
+      <small>Edite os valores se desejar (kg CO₂ por unidade).</small>
+
+      <label>Gasolina (kg CO₂ / L)
+        <input id="factor-gasoline" type="number" step="0.01" value="2.31">
+      </label>
+      <label>Diesel (kg CO₂ / L)
+        <input id="factor-diesel" type="number" step="0.01" value="2.68">
+      </label>
+      <label>Eletricidade (kg CO₂ / kWh)
+        <input id="factor-elec" type="number" step="0.001" value="0.233">
+      </label>
+      <label>Gás natural (kg CO₂ / m³)
+        <input id="factor-gas" type="number" step="0.01" value="2.0">
+      </label>
+      <label>Resíduos (kg CO₂ / kg)
+        <input id="factor-waste" type="number" step="0.01" value="0.1">
+      </label>
+
+      <button id="calculate">Calcular Emissões</button>
+    </section>
+
+    <section class="card results">
+      <h2>Resultado</h2>
+      <div id="results-output">
+        <!-- preenchido por JS -->
+      </div>
+      <div class="total" id="total-output"></div>
+    </section>
+
+    <footer class="note">
+      Valores aproximados — personalize os fatores se desejar.
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
